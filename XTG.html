@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xtreme Tech Garage</title>
+<style>
+  :root {
+    --black: #000000;
+    --red: #d32f2f;
+    --white: #ffffff;
+    --darkgray: #2e2e2e;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--black);
+    color: var(--white);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  a {
+    color: var(--red);
+    text-decoration: none;
+  }
+  a:hover,
+  a:focus {
+    text-decoration: underline;
+  }
+  header {
+    background-color: var(--darkgray);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--red);
+    user-select: none;
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.25rem 0.15rem;
+  }
+  nav a.active,
+  nav a:hover {
+    border-bottom: 2px solid var(--red);
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('') center/cover no-repeat;
+    padding: 6rem 1.5rem 6rem;
+    color: var(--white);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero h1 {
+    font-size: 2.75rem;
+    font-weight: 900;
+    margin: 0 0 0.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hero p {
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 0 0 1.75rem;
+  }
+  .btn-primary {
+    background-color: var(--red);
+    border: none;
+    color: var(--white);
+    padding: 0.85rem 2.4rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background-color: #b02626;
+    outline: none;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 2rem auto 4rem;
+    padding: 0 1rem;
+  }
+
+  /* About */
+  #about {
+    margin-bottom: 4rem;
+    text-align: center;
+  }
+  #about h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    color: var(--red);
+  }
+  #about p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ddd;
+  }
+
+  /* Services */
+  #services {
+    margin-bottom: 5rem;
+  }
+  #services h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .service-card {
+    background-color: var(--darkgray);
+    border-radius: 8px;
+    padding: 1.8rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .service-card img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(93deg) brightness(103%) contrast(103%);
+  }
+  .service-card h3 {
+    margin: 0 0 0.75rem;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--red);
+  }
+  .service-card p {
+    color: #ccc;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    min-height: 3.4rem;
+  }
+  .service-price {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--white);
+    background-color: var(--red);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+  }
+
+  /* Pricing Packages */
+  #pricing {
+    margin-bottom: 5rem;
+    text-align: center;
+  }
+  #pricing h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 2rem;
+  }
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+  }
+  .package-card {
+    background-color: var(--darkgray);
+    border-radius: 8px;
+    padding: 1.5rem 1.5rem 2rem;
+    width: 100%;
+    max-width: 320px;
+    color: var(--white);
+  }
+  .package-card h3 {
+    font-weight: 900;
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: var(--red);
+  }
+  .package-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    font-weight: 600;
+    color: #ddd;
+    font-size: 1rem;
+    min-height: 72px;
+  }
+  .package-price {
+    font-weight: 900;
+    font-size: 1.2rem;
+    background-color: var(--red);
+    display: inline-block;
+    padding: 0.4rem 1.25rem;
+    border-radius: 4px;
+  }
+
+  /* Gallery */
+  #gallery {
+    margin-bottom: 5rem;
+  }
+  #gallery h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--red);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .gallery-item {
+    background-color: var(--darkgray);
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    background: url('https://via.placeholder.com/400x300/2e2e2e/aaa?text=Before') center center/cover no-repeat;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .gallery-item.after {
+    background-image: url('https://via.placeholder.com/400x300/2e2e2e/aaa?text=After');
+  }
+  .gallery-item:hover {
+    transform: scale(1.06);
+  }
+
+  /* Why Choose Us */
+  #whychoose {
+    background-color: var(--darkgray);
+    padding: 3rem 1rem 3rem;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 0 auto 5rem;
+  }
+  #whychoose h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    color: var(--red);
+    text-align: center;
+  }
+  .why-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    justify-content: center;
+  }
+  .why-item {
+    flex: 1 1 190px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #ddd;
+    position: relative;
+    padding: 0 0.5rem;
+  }
+  .why-item::before {
+    content: '✔';
+    color: var(--red);
+    font-weight: 900;
+    font-size: 1.5rem;
+    position: absolute;
+    top: -0.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Contact */
+  #contact {
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    text-align: center;
+  }
+  #contact h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    color: var(--red);
+  }
+  .contact-info {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #ddd;
+    margin-bottom: 1.5rem;
+  }
+  .contact-info a {
+    color: var(--red);
+    word-break: break-all;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+  .contact-links a {
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .contact-links a svg {
+    fill: var(--red);
+    width: 26px;
+    height: 26px;
+    vertical-align: middle;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--darkgray);
+    color: #888;
+    padding: 1.25rem 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    user-select: none;
+  }
+
+  /* Responsive nav for small devices */
+  @media (max-width: 700px) {
+    nav {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="Xtreme Tech Garage Logo"> XTREME TECH GARAGE <nav role="navigation" aria-label="Primary Navigation">
+    <a href="#home" class="active" tabindex="0">Home</a>
+    <a href="#services" tabindex="0">Services</a>
+    <a href="#pricing" tabindex="0">Prices</a>
+    <a href="#gallery" tabindex="0">Gallery</a>
+    <a href="#about" tabindex="0">About</a>
+    <a href="#contact" tabindex="0">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home" role="banner" aria-label="Hero Banner">
+  <h1>Power. Precision. Performance.</h1>
+  <p>" Sleek Repair For A Sleek Ride</p>
+    <a href="https://m.me/XtremeTechGarag"="btn-primary" id="bookServiceBtn" aria-label="Book a service via Messenger">Book Now</button>
+</section>
+<main>
+
+<section id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">About Xtreme Tech Garage</h2>
+  <p>
+     XTG is your reliable partner for motorcycle repairs. Our certified mechanics are committed to quality and customer satisfaction, earned through countless trusted services in the community.
+  </p>
+</section>
+
+<section id="services" aria-labelledby="servicesTitle">
+  <h2 id="servicesTitle">Our Services</h2>
+  <div class="services-grid">
+    <article class="service-card" aria-label="Oil Change service">
+  <div class="service-icon" aria-hidden="true">🛢️</div>
+      <h3>Oil Change</h3>
+      <p>Keep your engine running smoothly with premium oil changes for all vehicles.</p>
+    </article>
+    <article class="service-card" aria-label="Engine Repair service">
+ <div class="service-icon" aria-hidden="true">🔧</div>
+      <h3>Engine Repair</h3>
+      <p>Professional engine diagnostics and repairs to restore maximum power.</p>
+    </article>
+    <article class="service-card" aria-label="Diagnostics service">
+<div class="service-icon" aria-hidden="true">💻</div>
+      <h3>Diagnostics</h3>
+      <p>State-of-the-art diagnostics to identify issues early and accurately.</p>
+    </article>
+    <article class="service-card" aria-label="Motorcycle PMS service">
+ <div class="service-icon" aria-hidden="true">🏍️</div>
+      <h3>Motorcycle PMS</h3>
+      <p>Periodic maintenance service tailored for all motorcycle models.</p>
+    </article>
+    <article class="service-card" aria-label="Brake & Suspension service">
+ <div class="service-icon" aria-hidden="true">🛠️</div>
+      <h3>Brake & Suspension</h3>
+      <p>Brake inspections, replacements, and suspension tuning for smooth rides.</p>
+    </article>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="pricingTitle">
+  <h2 id="pricingTitle">Price Packages</h2>
+  <div class="packages">
+    <article class="package-card" aria-label="Oil Change Package for motorcycles">
+      <h3>Oil Change</h3>
+      <ul>
+        <li>Service: Oil Change</li>
+        <li>Engine Size: Small Bikes- Big Bikes</li>
+      </ul>
+      <div class="package-price">₱450-₱6,800</div>
+    </article>
+    <article class="package-card" aria-label="Engine Repair Package for Bikes">
+      <h3>Engine Repair</h3>
+      <ul>
+        <li>Service: Engine Repair</li>
+        <li>Engine Size: All Sizes</li>
+      </ul>
+      <div class="package-price">₱1,500-₱12,000</div>
+    </article>
+    <article class="package-card" aria-label="Diagnostics Package for Bikes">
+      <h3>General Diagnostics</h3>
+      <ul>
+        <li>Service: Diagnostics</li>
+        <li>Vehicle Type: Small Bikes and Big Bikes</li>
+      </ul>
+      <div class="package-price">₱500-₱2,000</div>
+    </article>
+    <article class="package-card" aria-label="Motorcycle PMS Package">
+      <h3>Motorcycle PMS Package</h3>
+      <ul>
+        <li>Service: Carburetor Synchro/Cleaning/Tuned Up or FI System PMS</li>
+        <li>Engine Size: All models</li>
+      </ul>
+      <div class="package-price">₱500-₱4,000</div>
+    </article>
+  </div>
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Motorcycle Services Gallery</title>
+<style>
+  body {
+    background-color: #121212;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 25px;
+  }
+  h2.gallery-title {
+    text-align: center;
+    font-weight: 900;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #e10600;
+    letter-spacing: 2px;
+  }
+  .gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto 1rem;
+  }
+  @media (max-width: 900px) {
+    .gallery-container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .gallery-container {
+      grid-template-columns: 1fr;
+    }
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(225, 0, 0, 0.8);
+    cursor: pointer;
+    background-color: #1E1E1E;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #e10600;
+    filter: brightness(1.05);
+  }
+  .overlay-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 12px 15px;
+    background: linear-gradient(180deg, transparent, rgba(225, 6, 0, 0.85));
+    color: white;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-align: center;
+    letter-spacing: 1.2px;
+    border-radius: 0 0 12px 12px;
+    user-select: none;
+  }
+  .caption {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    font-style: italic;
+    color: #d32f2f;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+<h2 class="gallery-title">Gallery</h2>
+
+<div class="gallery-container">
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/31864575/pexels-photo-31864575.jpeg" alt="Oil Change Service" />
+    <div class="overlay-title">Oil Change Service</div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/11536993/pexels-photo-11536993.jpeg" alt="Engine Repair & Overhaul" />
+    <div class="overlay-title">Engine Repair &amp; Overhaul</div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/16439608/pexels-photo-16439608.jpeg" alt="Tire Replacement & Wheel Alignment" />
+    <div class="overlay-title">Tire Replacement &amp; Wheel Alignment</div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/5184998/pexels-photo-5184998.jpeg" alt="Brake System Maintenance" />
+    <div class="overlay-title">Brake System Maintenance</div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/16303691/pexels-photo-16303691.jpeg" alt="Motorcycle Diagnostic & ECU Scanning" />
+    <div class="overlay-title">Motorcycle Diagnostic &amp; ECU Scanning</div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.pexels.com/photos/18867120/pexels-photo-18867120.jpeg" alt="Full Motorcycle Detailing & Cleaning" />
+    <div class="overlay-title">Full Motorcycle Detailing &amp; Cleaning</div>
+  </div>
+</section>
+
+<section id="whychoose" aria-labelledby="whychooseTitle">
+  <h2 id="whychooseTitle">Why Choose Xtreme Tech Garage</h2>
+  <div class="why-list" role="list">
+    <div class="why-item" role="listitem" tabindex="0">Skilled Mechanics</div>
+    <div class="why-item" role="listitem" tabindex="0">Quality Parts</div>
+    <div class="why-item" role="listitem" tabindex="0">Affordable Pricing</div>
+    <div class="why-item" role="listitem" tabindex="0">Quality & Reliable Service</div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle">Contact Us</h2>
+  <address class="contact-info">
+    <strong>Address:</strong> Lot1D Molino Paliparan Road, Georgetown Heights, Molino IV, Bacoor City, Cavite PH.<br />
+    <strong>Phone:</strong> <a href="tel:+63 962 995 2308" aria-label="Call phone number +63 962 995 2308">+63 962 995 2308</a><br />
+    <strong>Email:</strong> <a href="mailto:contact@xtremetechgarage.com" aria-label="Send email to xtremetechgarage@gmail.com">xtremetechgarage@gmail.com</a>
+  </address>
+  <div class="contact-links" aria-label="Social Media Links">
+    <a href="https://www.facebook.com/xtremetechgarage" target="_blank" rel="noopener" aria-label="Visit our Facebook page" tabindex="0" title="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M22.675 0h-21.35c-.733 0-1.325.592-1.325 1.325v21.351c0 .732.592 1.324 1.325 1.324H12.82v-9.294H9.692v-3.622h3.13V8.412c0-3.1 1.893-4.788 4.657-4.788 1.325 0 2.464.099 2.797.143v3.24l-1.919.001c-1.504 0-1.795.714-1.795 1.76v2.31h3.587l-.467 3.622h-3.12V24h6.116c.732 0 1.324-.592 1.324-1.324V1.325c0-.733-.592-1.325-1.324-1.325z"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer role="contentinfo">
+  <p><strong>Xtreme Tech Garage</strong> — Monday-Saturday: 8am - 6pm </p>
+  <p>© 2025 Xtreme Tech Garage. All rights reserved.</p>
+</footer>
+
+<script>
+  const messengerUrl = new URL('https://m.me/xtremetechgarage031525/');
+  const baseMessage = "Hello Xtreme Tech Garage! I would like to book a service. My unit is ____. Preferred date is ____. Thank you!";
+
+  document.getElementById('bookServiceBtn').addEventListener('click', () => {
+    // We encode the pre-filled message to URI component, using query param ref=app or text param (depends on FB/Messenger spec)
+    // Facebook recommends using "?ref=" but Messenger supports "?message=" or "?text=".
+    // We'll use '?ref=' with encoded text for widest compatibility.
+    const encodedMessage = encodeURIComponent(baseMessage);
+    const url = `https://m.me/xtremetechgarage?ref=${encodedMessage}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
+</body>
+</html>
